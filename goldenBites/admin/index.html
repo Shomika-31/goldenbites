@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Bites - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Golden Bites</h2>
+                <span>Admin Panel</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="#" class="active" data-target="dashboard-view">
+                    <i>📊</i> Dashboard
+                </a>
+                <a href="#" data-target="products-view">
+                    <i>🍔</i> Products
+                </a>
+                <a href="#" data-target="orders-view">
+                    <i>📦</i> Orders
+                </a>
+                <a href="#" onclick="logout(); return false;" class="logout-link">
+                    <i>🚪</i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="welcome-text">
+                    <h1>Welcome back, Admin</h1>
+                    <p>Here's what's happening today.</p>
+                </div>
+                <!-- <div class="admin-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=D4AF37&color=fff" alt="Admin">
+                </div> -->
+            </header>
+
+            <!-- DASHBOARD VIEW -->
+            <div id="dashboard-view" class="admin-section active">
+                <div class="stats-grid">
+                    <div class="stat-card spark-blue">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-details">
+                            <h3>Total Revenue</h3>
+                            <p id="total-revenue">Rs 0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card spark-green">
+                        <div class="stat-icon">🛍️</div>
+                        <div class="stat-details">
+                            <h3>Total Orders</h3>
+                            <p id="total-orders">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card spark-orange">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-details">
+                            <h3>Pending Orders</h3>
+                            <p id="pending-orders">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-widgets">
+                    <div class="widget recent-activity">
+                        <h3>Quick Summary</h3>
+                        <p>Welcome to the Golden Bites Administration Panel. Ensure stock levels are maintained and orders are fulfilled promptly.</p>
+                        <br>
+                        <p>From this console, you can manage the food products available to your customers, track live orders, and monitor your restaurant's performance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTS VIEW -->
+            <div id="products-view" class="admin-section">
+                <div class="section-header">
+                    <h2>Manage Products</h2>
+                    <button class="btn btn-primary" onclick="showAddProductModal()">+ Add Product</button>
+                </div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-body">
+                            <!-- Products injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ORDERS VIEW -->
+            <div id="orders-view" class="admin-section">
+                <div class="section-header">
+                    <h2>Recent Orders</h2>
+                </div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-body">
+                            <!-- Orders injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="product-modal-title">Add/Edit Product</h2>
+                <button class="close-btn" onclick="closeProductModal()">&times;</button>
+            </div>
+            <form id="product-form" onsubmit="handleProductSubmit(event)">
+                <input type="hidden" id="product-id">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="product-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price (Rs)</label>
+                        <input type="number" id="product-price" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="product-category" required>
+                            <option value="Burgers">Burgers</option>
+                            <option value="Pizza">Pizza</option>
+                            <option value="Desserts">Desserts</option>
+                            <option value="Drinks">Drinks</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="url" id="product-image" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Stock</label>
+                        <input type="number" id="product-stock" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary w-100">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="admin-data.js"></script>
+    <script src="admin-script.js"></script>
+</body>
+</html>

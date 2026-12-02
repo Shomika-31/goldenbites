@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Bites - Payment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .payment-section {
+            padding: 100px 0 60px;
+            min-height: 80vh;
+        }
+        .payment-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+        .payment-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        .payment-methods {
+            margin-top: 20px;
+        }
+        .payment-method-option {
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+        }
+        .payment-method-option:hover {
+            border-color: var(--primary-color);
+        }
+        .payment-method-option.active {
+            border-color: var(--primary-color);
+            background-color: rgba(212, 175, 55, 0.05);
+        }
+        .payment-method-option input[type="radio"] {
+            margin-right: 10px;
+            accent-color: var(--primary-color);
+        }
+        .payment-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        .payment-details.active {
+            display: block;
+        }
+        .card-row {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .payment-input {
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #ddd; 
+            border-radius: 5px;
+            font-family: var(--font-body);
+        }
+        @media (max-width: 768px) {
+            .payment-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Golden Bites</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#menu">Menu</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" onclick="window.location.href='cart.html'">
+                <span class="cart-count">0</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 6h15l-1.5 9h-11l-2-8H6zm0 0L4 12h11" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="9" cy="20" r="1" fill="#D4AF37"/>
+                    <circle cx="17" cy="20" r="1" fill="#D4AF37"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Payment Section -->
+    <section class="payment-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Checkout</h2>
+                <p>Complete your payment to place the order</p>
+            </div>
+            
+            <div class="payment-container">
+                <div class="payment-box">
+                    <h3>Select Payment Method</h3>
+                    <div class="payment-methods">
+                        
+                        <label class="payment-method-option active" onclick="selectPayment('cod')">
+                            <input type="radio" name="payment_method" value="cash_on_delivery" checked>
+                            <strong>Cash on Delivery</strong>
+                            <p style="font-size: 14px; color: #666; margin-top: 5px; margin-left: 28px;">Pay with cash when your order arrives.</p>
+                        </label>
+
+                        <label class="payment-method-option" onclick="selectPayment('card')">
+                            <input type="radio" name="payment_method" value="credit_card">
+                            <strong>Credit/Debit Card</strong>
+                            <div class="payment-details" id="details-card">
+                                <input type="text" placeholder="Cardholder Name" class="payment-input" style="margin-bottom: 10px;">
+                                <input type="text" placeholder="Card Number" class="payment-input">
+                                <div class="card-row">
+                                    <input type="text" placeholder="MM/YY" class="payment-input">
+                                    <input type="text" placeholder="CVV" class="payment-input">
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="payment-method-option" onclick="selectPayment('upi')">
+                            <input type="radio" name="payment_method" value="upi">
+                            <strong>UPI / Online Wallet</strong>
+                            <div class="payment-details" id="details-upi">
+                                <input type="text" placeholder="Enter UPI ID (e.g. name@bank)" class="payment-input" style="margin-top: 5px;">
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-card">
+                        <h3>Order Summary</h3>
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="checkout-subtotal">Rs 0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Delivery Fee</span>
+                            <span>Rs 100</span>
+                        </div>
+                        <div class="summary-row total-row">
+                            <span>Total</span>
+                            <span id="checkout-total">Rs 0</span>
+                        </div>
+                        <button class="btn btn-primary btn-large" style="width: 100%; margin-top: 20px;" onclick="processPayment()">Confirm Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Set Totals
+        function updateCheckoutTotals() {
+            let cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cartItems.length === 0) {
+                alert("Your cart is empty!");
+                window.location.href = "index.html";
+                return;
+            }
+            let subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            let total = subtotal + 100;
+
+            document.getElementById('checkout-subtotal').textContent = `Rs ${subtotal}`;
+            document.getElementById('checkout-total').textContent = `Rs ${total}`;
+            
+            // Re-render cart-count logic
+            updateCartCount();
+        }
+
+        document.addEventListener('DOMContentLoaded', updateCheckoutTotals);
+
+        function selectPayment(type) {
+            document.querySelectorAll('.payment-method-option').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.payment-details').forEach(el => el.classList.remove('active'));
+            
+            event.currentTarget.classList.add('active');
+            const details = document.getElementById('details-' + type);
+            if (details) details.classList.add('active');
+        }
+
+        function processPayment() {
+            // Get selected payment method
+            const selectedMethod = document.querySelector('input[name="payment_method"]:checked').value;
+            
+            // Provide a mockup empty cart sidebar so placeOrder doesn't fail 
+            // if we need it (though we safeguarded it).
+            
+            // Bridge the selection with script.js placeOrder 
+            let hiddenSelect = document.getElementById('payment-method');
+            if (!hiddenSelect) {
+                hiddenSelect = document.createElement('select');
+                hiddenSelect.id = 'payment-method';
+                hiddenSelect.style.display = 'none';
+                document.body.appendChild(hiddenSelect);
+            }
+            hiddenSelect.innerHTML = `<option value="${selectedMethod}" selected></option>`;
+            
+            // Validate form input simply
+            if (selectedMethod === 'credit_card') {
+                const cardDetails = document.getElementById('details-card').querySelectorAll('input');
+                let valid = true;
+                cardDetails.forEach(input => {
+                    if (!input.value.trim()) valid = false;
+                });
+                if (!valid) {
+                    showNotification("Please fill in all card details.", "error");
+                    return;
+                }
+            } else if (selectedMethod === 'upi') {
+                const upiInput = document.getElementById('details-upi').querySelector('input');
+                if (!upiInput.value.trim()) {
+                    showNotification("Please enter a valid UPI ID.", "error");
+                    return;
+                }
+            }
+            
+            // Call original placeOrder function
+            placeOrder();
+            
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
